@@ -1,0 +1,22 @@
+{
+  "name": "pr-review-toolkit",
+  "version": "0.2.0",
+  "description": "Codex-native PR review toolkit inspired by the Claude plugin, with six specialized review skills.",
+  "author": {
+    "name": "Vlad Puescu"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PR Review Toolkit",
+    "shortDescription": "Structured PR review with six specialized review skills",
+    "longDescription": "A Codex-native PR review toolkit inspired by Anthropic's Claude plugin, with specialized review skills for code, tests, errors, comments, type design, and simplification plus an orchestrating review-pr command.",
+    "developerName": "Vlad Puescu",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Run /pr-review-toolkit:review-pr on my current changes",
+      "Review this branch for bugs, missing tests, and weak error handling",
+      "Check comments, type design, and simplification opportunities in this diff"
+    ]
+  }
+}
