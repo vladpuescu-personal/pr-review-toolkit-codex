@@ -19,7 +19,7 @@ Before reviewing:
    - current branch diff versus merge-base with the default branch
 2. If the scope is still unclear, ask one focused question.
 3. If the command is running in a git repo, inspect changed files and file types before choosing specialized review lenses.
-4. If the user explicitly requested `parallel`, note that the review may use delegation only for independent aspect passes and only when the environment safely supports it.
+4. If the user explicitly requested `parallel`, note that any delegated reviewer pass must still respect the active workspace instructions and local approval boundaries before spawning subagents or equivalent delegated review tasks.
 
 ## Plan
 
@@ -31,6 +31,14 @@ Before doing the full review, state:
 - that `code-simplifier` runs only after the bug/risk review is complete
 
 Default behavior is selective, not exhaustive.
+
+If `parallel` was requested and the review would delegate work across multiple reviewers, first check the active workspace instructions. If they require an approval checkpoint for delegated or batch work, show the exact parallel plan first:
+
+- which reviewers would run
+- what each reviewer would cover
+- what the risks are, including duplicated findings or extra cost/latency
+
+Then wait for the required approval before spawning any delegated reviewer work. If no such approval rule exists, `parallel` may proceed because the user explicitly requested it. If approval is required but not given, continue sequentially instead.
 
 ## Commands
 
@@ -47,7 +55,7 @@ Available review aspects and their mapped skills:
 - `types` -> `type-design-analyzer`
 - `simplify` -> `code-simplifier`
 - `all` -> run all relevant aspects
-- `parallel` -> if explicitly requested and supported, run independent aspect passes in parallel and aggregate them
+- `parallel` -> if explicitly requested, and if local workspace rules allow it, run independent aspect passes in parallel and aggregate them
 
 ### Selection rules
 
@@ -114,9 +122,12 @@ Strong cues:
 1. Run the general `code-reviewer` lens first.
 2. Run selected specialized reviewers sequentially by default.
 3. Use `parallel` only when the user explicitly requested it.
-4. In `parallel` mode, spawn only the selected independent reviewers, not every possible reviewer.
-5. Run `code-simplifier` last.
-6. Skip weakly applicable aspect reviewers rather than generating low-signal commentary.
+4. Before any delegated `parallel` execution, check whether the active workspace instructions require an approval checkpoint for agent spawning or batch side effects.
+5. If such approval is required, show the exact reviewer plan and wait for it before delegating.
+6. If required approval is not given, continue sequentially.
+7. In approved `parallel` mode, spawn only the selected independent reviewers, not every possible reviewer.
+8. Run `code-simplifier` last.
+9. Skip weakly applicable aspect reviewers rather than generating low-signal commentary.
 
 ### How to use the bundled skills
 

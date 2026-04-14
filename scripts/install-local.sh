@@ -58,4 +58,4 @@ data.setdefault('interface', {'displayName': 'Local Plugins'})
 marketplace_file.write_text(json.dumps(data, indent=2) + '\n')
 PY
 
-echo "Installed $PLUGIN_NAME as a local Codex plugin. Restart Codex, open Plugins, choose your local marketplace, and click Install on PR Review Toolkit."
+echo "Installed $PLUGIN_NAME as a local Codex plugin. Restart Codex, open Plugins, choose your local marketplace, click Install on PR Review Toolkit, and start a new thread before testing the plugin."

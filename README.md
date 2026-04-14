@@ -74,7 +74,7 @@ Example marketplace file:
 
 4. Restart the Codex desktop app.
 5. Open the Plugins screen in Codex.
-6. Switch the marketplace picker to your local marketplace (for example `My Local Plugins` or `Vlad Local Plugins`).
+6. Switch the marketplace picker to your local marketplace (for example `My Local Plugins` or `Username Local Plugins`).
 7. Find `PR Review Toolkit` and click `Install`.
 8. Start a new thread after install. In the current Codex build, the reliable entry point is `@PR Review Toolkit`, not the slash command list.
 
