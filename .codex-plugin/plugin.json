@@ -12,11 +12,25 @@
     "longDescription": "A Codex-native PR review toolkit inspired by Anthropic's Claude plugin, with specialized review skills for code, tests, errors, comments, type design, and simplification plus an orchestrating review-pr command.",
     "developerName": "Vlad Puescu",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
     "defaultPrompt": [
       "Run /pr-review-toolkit:review-pr on my current changes",
       "Review this branch for bugs, missing tests, and weak error handling",
       "Check comments, type design, and simplification opportunities in this diff"
     ]
-  }
+  },
+  "homepage": "https://github.com/vladpuescu-personal/pr-review-toolkit-codex",
+  "repository": "https://github.com/vladpuescu-personal/pr-review-toolkit-codex",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "openai-codex",
+    "pr-review",
+    "code-review",
+    "ai-code-review",
+    "plugin"
+  ]
 }
