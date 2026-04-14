@@ -5,7 +5,7 @@ A Codex-native port of Anthropic's Claude Code `pr-review-toolkit`.
 GitHub repo: https://github.com/vladpuescu-personal/pr-review-toolkit-codex
 
 This plugin adds:
-- `/pr-review-toolkit:review-pr`
+- a plugin mention entry point via `@PR Review Toolkit`
 - six specialized review skills:
   - `code-reviewer`
   - `pr-test-analyzer`
@@ -16,7 +16,7 @@ This plugin adds:
 
 ## What it does
 
-`/pr-review-toolkit:review-pr` reviews the current diff, branch, or explicit scope and routes the review through the most relevant specialized lenses.
+`@PR Review Toolkit` routes the request through the most relevant specialized lenses for the current diff, branch, or explicit scope.
 
 Default behavior is selective:
 - always include the general code review lens
@@ -73,6 +73,18 @@ Example marketplace file:
 ```
 
 4. Restart the Codex desktop app.
+5. Open the Plugins screen in Codex.
+6. Switch the marketplace picker to your local marketplace (for example `My Local Plugins` or `Vlad Local Plugins`).
+7. Find `PR Review Toolkit` and click `Install`.
+8. Start a new thread after install. In the current Codex build, the reliable entry point is `@PR Review Toolkit`, not the slash command list.
+
+### What this looks like
+
+Find the plugin in your local marketplace, then open its install sheet and confirm the install.
+
+![Find PR Review Toolkit in your local marketplace](find-in-local-plugins.png)
+
+![Install PR Review Toolkit from the Plugins screen](install-plugin.png)
 
 ### Option 2: Install helper
 
@@ -87,29 +99,41 @@ This will:
 - create or update `~/.agents/plugins/marketplace.json`
 - preserve any existing plugin entries
 
-Then restart Codex.
+Then:
+- restart Codex
+- open the Plugins screen
+- select your local marketplace
+- click `Install` on `PR Review Toolkit`
+
+If the plugin is visible in the marketplace but the slash command is still missing, that usually means one of two things: the plugin is not installed yet, or this Codex build is exposing the plugin through `@` mentions and skills instead of slash commands.
 
 ## Usage
 
-Basic review:
+Note: seeing the plugin in the marketplace is not enough by itself. After installation, the reliable entry point in the current Codex build is an `@PR Review Toolkit` plugin mention.
+
+Primary usage:
 
 ```text
-/pr-review-toolkit:review-pr
+@PR Review Toolkit review this before I merge
+@PR Review Toolkit review the current diff
+@PR Review Toolkit check for test gaps in these changes
 ```
 
-Target specific aspects:
+If you want to be explicit with the plugin mention object, Codex may render it like this:
 
 ```text
-/pr-review-toolkit:review-pr tests errors
-/pr-review-toolkit:review-pr comments
-/pr-review-toolkit:review-pr types
+[@PR Review Toolkit](plugin://pr-review-toolkit@vlad-local) review this before I merge
 ```
 
-Full applicable review with explicit parallel mode:
+Targeted review prompts:
 
 ```text
-/pr-review-toolkit:review-pr all parallel
+@PR Review Toolkit focus on error handling and fallbacks in the current diff
+@PR Review Toolkit check comments and type design in these changes
+@PR Review Toolkit simplify the recent refactor if the correctness review is clean
 ```
+
+Slash-command support for local plugins appears to be inconsistent in the current Codex build. The `commands/review-pr.md` file is still included, but the supported path today is plugin mention + skill routing.
 
 ## Repo layout
 
